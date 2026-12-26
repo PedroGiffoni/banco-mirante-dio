@@ -7,7 +7,9 @@ import { calcularPadroes, interpretar, responder, type Bloco, type Resposta } fr
 import { validarFonte } from "@/mira/validacao";
 
 function registros(r: Resposta) {
-  const b = r.blocos.find((x): x is Extract<Bloco, { tipo: "transacoes" }> => x.tipo === "transacoes");
+  const b = r.blocos.find(
+    (x): x is Extract<Bloco, { tipo: "transacoes" }> => x.tipo === "transacoes",
+  );
   return b?.itens ?? [];
 }
 const texto = (r: Resposta) => JSON.stringify(r.blocos);
@@ -119,6 +121,29 @@ describe("motor de intenções", () => {
     expect(r.intencao).toBe("saldos");
     expect(texto(r)).toContain("Plaid Checking");
     expect(texto(r)).not.toContain("Plaid Saving");
+  });
+
+  it("não usa o histórico parcial como origem do saldo e preserva disponibilidade ausente", () => {
+    const saldo = responder("Saldo da Plaid Checking");
+    expect(registros(saldo)).toHaveLength(0);
+    expect(saldo.sugestoes).toContain("Extrato da Plaid Checking");
+    expect(registros(responder("Extrato da Plaid Checking"))).toHaveLength(18);
+    const cd = responder("Saldo da Plaid CD");
+    expect(texto(cd)).toContain("Não informado");
+    expect(texto(cd)).not.toContain("US$ 0,00");
+  });
+
+  it("não atribui o gasto total a uma loja ausente ou a uma data impossível", () => {
+    for (const pedido of [
+      "Quanto gastei no iFood?",
+      "Quanto gastei com supermercado em novembro?",
+    ]) {
+      const resposta = responder(pedido);
+      expect(registros(resposta)).toHaveLength(0);
+      expect(texto(resposta)).toContain("Não encontrei");
+    }
+    expect(responder("Quanto gastei em 31/11/2026?").intencao).toBe("desconhecida");
+    expect(registros(responder("Quanto gastei em dezembro?"))).toHaveLength(14);
   });
 
   it("recusa operações bancárias e previsões", () => {

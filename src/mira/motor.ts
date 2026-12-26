@@ -23,14 +23,7 @@ import {
   type Conta,
   type Transacao,
 } from "./dados";
-import {
-  fmtCentavos,
-  fmtData,
-  fmtPercentual,
-  fmtSaldo,
-  limpar,
-  plural,
-} from "./formato";
+import { fmtCentavos, fmtData, fmtPercentual, fmtSaldo, limpar, plural } from "./formato";
 
 /* ------------------------------------------------------------------ tipos */
 
@@ -304,14 +297,22 @@ function extrairPeriodo(texto: string): { periodo: Periodo | null; resto: string
       (m) => {
         const n = Math.max(1, Number(m[1]));
         const i = somarDias(hoje, -(n - 1));
-        return { inicio: i, fim: hoje, rotulo: `últimos ${n} dias (${fmtData(i)} a ${fmtData(hoje)})` };
+        return {
+          inicio: i,
+          fim: hoje,
+          rotulo: `últimos ${n} dias (${fmtData(i)} a ${fmtData(hoje)})`,
+        };
       },
     ],
     [
       /\b(ultima semana|semana passada|ultimos sete dias)\b/,
       () => {
         const i = somarDias(hoje, -6);
-        return { inicio: i, fim: hoje, rotulo: `últimos 7 dias (${fmtData(i)} a ${fmtData(hoje)})` };
+        return {
+          inicio: i,
+          fim: hoje,
+          rotulo: `últimos 7 dias (${fmtData(i)} a ${fmtData(hoje)})`,
+        };
       },
     ],
     [
@@ -336,7 +337,11 @@ function extrairPeriodo(texto: string): { periodo: Periodo | null; resto: string
     ],
     [
       /\b(periodo (todo|inteiro|completo)|todo o periodo|ultimos (3|tres) meses|trimestre)\b/,
-      () => ({ inicio: ORIGEM.janelaInicio, fim: ORIGEM.janelaFim, rotulo: `período todo (${JANELA})` }),
+      () => ({
+        inicio: ORIGEM.janelaInicio,
+        fim: ORIGEM.janelaFim,
+        rotulo: `período todo (${JANELA})`,
+      }),
     ],
   ];
   for (const [re, montar] of relativos) {
@@ -426,8 +431,21 @@ function extrairFiltros(pergunta: string): Filtros {
       null;
   }
 
-  const entrada = /\b(entradas?|recebi|recebimentos?|recebid[oa]s?|entrou|creditad\w+)\b/.test(resto);
+  const entrada = /\b(entradas?|recebi|recebimentos?|recebid[oa]s?|entrou|creditad\w+)\b/.test(
+    resto,
+  );
   const saida = /\b(saidas?|gastei|gastos?|gastou|despesas?|saiu|paguei|consumo)\b/.test(resto);
+
+  // Um nome ausente na amostra não pode virar uma consulta a todas as saídas.
+  if (saida && !termo) {
+    const alvo = /\b(?:com|no|na|em) (?:o |a )?([a-z0-9]{3,})\b/.exec(resto)?.[1];
+    if (
+      alvo &&
+      !/^(total|todo|toda|geral|cada|meu|minha|periodo|media|dinheiro|reais|dolares)$/.test(alvo)
+    ) {
+      termo = alvo;
+    }
+  }
 
   return {
     inicio: periodo?.inicio ?? null,
@@ -450,6 +468,10 @@ export function interpretar(pergunta: string, contexto: Contexto | null = null):
 
   if (RE_RECUSA.test(t)) return { ...base, intencao: "recusa" };
   if (RE_PREVISAO.test(t)) return { ...base, intencao: "previsao" };
+  const datas = [...pergunta.matchAll(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/g)];
+  if (datas.some(([, dia, mes, ano]) => !dataValida(anoDe(ano), Number(mes), Number(dia)))) {
+    return { ...base, intencao: "desconhecida" };
+  }
   if (/\b(padrao|padroes|insights?|habitos?)\b/.test(t)) return { ...base, intencao: "padroes" };
   if (/\b(resum\w*|visao geral|panorama)\b/.test(t)) return { ...base, intencao: "resumo" };
   if (/\b(pendent\w*|pendencias?)\b/.test(t)) return { ...base, intencao: "pendentes" };
@@ -462,7 +484,11 @@ export function interpretar(pergunta: string, contexto: Contexto | null = null):
     return { ...base, intencao: "ultimas", quantidade: Math.max(1, n) };
   }
 
-  if (/\b(origem|fonte|de onde|sobre os dados|pluggy|platypus|dados (sao )?(reais|ficticios))\b/.test(t))
+  if (
+    /\b(origem|fonte|de onde|sobre os dados|pluggy|platypus|dados (sao )?(reais|ficticios))\b/.test(
+      t,
+    )
+  )
     return { ...base, intencao: "origem" };
 
   if (
@@ -476,7 +502,10 @@ export function interpretar(pergunta: string, contexto: Contexto | null = null):
   if (/\b(dividas?|devo|devendo|deve)\b/.test(t)) foco.push("credit", "loan");
   if (/\b(investimentos?|investid[oa])\b/.test(t)) foco.push("investment");
   if (/\b(emprestimos?|financiamentos?)\b/.test(t) && !foco.includes("loan")) foco.push("loan");
-  if (/\b(saldos?|quanto tenho|disponivel|disponiveis|limites?|patrimonio)\b/.test(t) || foco.length > 0)
+  if (
+    /\b(saldos?|quanto tenho|disponivel|disponiveis|limites?|patrimonio)\b/.test(t) ||
+    foco.length > 0
+  )
     return { ...base, intencao: "saldos", foco };
 
   // Pergunta curta que só acrescenta filtros continua o cálculo anterior.
@@ -518,7 +547,8 @@ export function interpretar(pergunta: string, contexto: Contexto | null = null):
 function descreverFiltros(f: Filtros): string[] {
   const lista: string[] = [];
   if (f.rotuloPeriodo) lista.push(`Período: ${f.rotuloPeriodo}`);
-  if (f.contas.length > 0) lista.push(`Conta: ${f.contas.map((id) => contaPorId(id).nome).join(", ")}`);
+  if (f.contas.length > 0)
+    lista.push(`Conta: ${f.contas.map((id) => contaPorId(id).nome).join(", ")}`);
   if (f.categorias.length > 0)
     lista.push(`Categoria: ${f.categorias.map((c) => CATEGORIAS[c]).join(", ")}`);
   if (f.termo) lista.push(`Loja ou descrição: “${f.termo}”`);
@@ -583,12 +613,20 @@ function grupoDeContas(contas: readonly Conta[], foco: Conta["tipo"][]): GrupoCo
   const grupos: [Conta["tipo"], string, string | null][] = [
     ["depository", "Contas de depósito", "Saldo atual e disponível são valores diferentes."],
     ["investment", "Investimentos", null],
-    ["credit", "Cartões de crédito", "O saldo atual é dívida; crédito disponível não é dinheiro em conta."],
+    [
+      "credit",
+      "Cartões de crédito",
+      "O saldo atual é dívida; crédito disponível não é dinheiro em conta.",
+    ],
     ["loan", "Empréstimos e linhas de crédito", "O saldo atual é o quanto ainda se deve."],
   ];
   return grupos
     .filter(([tipo]) => foco.length === 0 || foco.includes(tipo))
-    .map(([tipo, titulo, nota]) => ({ titulo, nota, contas: contas.filter((c) => c.tipo === tipo) }))
+    .map(([tipo, titulo, nota]) => ({
+      titulo,
+      nota,
+      contas: contas.filter((c) => c.tipo === tipo),
+    }))
     .filter((g) => g.contas.length > 0);
 }
 
@@ -623,10 +661,17 @@ function responderSaldos(i: Interpretacao): Resposta {
 
   const metricas: Metrica[] = [];
   if (tem("depository")) {
-    metricas.push({ rotulo: "Depósitos · saldo atual", valor: fmtSaldo(s.depositosAtual), nota: null });
+    metricas.push({
+      rotulo: "Depósitos · saldo atual",
+      valor: fmtSaldo(s.depositosAtual),
+      nota: null,
+    });
     metricas.push({
       rotulo: "Depósitos · disponível informado",
-      valor: fmtSaldo(s.depositosDisponivel),
+      valor:
+        s.depositosSemDisponivel.length === usadas.filter((c) => c.tipo === "depository").length
+          ? "Não informado"
+          : fmtSaldo(s.depositosDisponivel),
       nota:
         s.depositosSemDisponivel.length > 0
           ? `${s.depositosSemDisponivel.map((c) => c.nome).join(", ")}: Não informado`
@@ -656,23 +701,16 @@ function responderSaldos(i: Interpretacao): Resposta {
     { tipo: "metricas", itens: metricas },
     { tipo: "contas", grupos },
   ];
-  if (filtradas) {
-    const movimentos = filtrar(TRANSACOES, { ...SEM_FILTROS, contas: i.filtros.contas });
-    if (movimentos.length > 0)
-      blocos.push({
-        tipo: "transacoes",
-        titulo: `Transações ${usadas.length === 1 ? "desta conta" : "destas contas"} no período`,
-        itens: movimentos,
-        visiveis: 0,
-      });
-  }
+  // O saldo vem de /accounts/get. O extrato parcial não serve de memória de cálculo.
+  const extrato =
+    usadas.length === 1 ? `Extrato da ${usadas[0]?.nome}` : "Últimas cinco transações";
   return resposta(
     "saldos",
     { ...SEM_FILTROS, contas: i.filtros.contas },
     blocos,
     origemContas(usadas.length),
     filtradas
-      ? ["Consultar saldos", "Últimas cinco transações", "Resumo do período"]
+      ? ["Consultar saldos", extrato, "Resumo do período"]
       : ["Quanto devo?", "Saldo da Plaid Checking", "Resumo do período"],
   );
 }
@@ -810,7 +848,8 @@ function responderEntradas(i: Interpretacao): Resposta {
     },
   ];
   const grupos = porLoja(entradas);
-  if (grupos.length > 1) blocos.push({ tipo: "barras", titulo: "Por origem", itens: barras(grupos) });
+  if (grupos.length > 1)
+    blocos.push({ tipo: "barras", titulo: "Por origem", itens: barras(grupos) });
   blocos.push({
     tipo: "transacoes",
     titulo: "Registros usados neste cálculo",
@@ -830,7 +869,9 @@ function responderTransacoes(i: Interpretacao): Resposta {
   const t = totais(lista);
   const partes: string[] = [];
   if (t.saidas.quantidade > 0)
-    partes.push(`${plural(t.saidas.quantidade, "saída", "saídas")} (${fmtCentavos(t.saidas.total)})`);
+    partes.push(
+      `${plural(t.saidas.quantidade, "saída", "saídas")} (${fmtCentavos(t.saidas.total)})`,
+    );
   if (t.entradas.quantidade > 0)
     partes.push(
       `${plural(t.entradas.quantidade, "entrada", "entradas")} (${fmtCentavos(Math.abs(t.entradas.total))})`,
@@ -958,7 +999,8 @@ export function calcularPadroes(): Padrao[] {
       resumo: `${plural(transf.length, "transferência enviada soma", "transferências enviadas somam")} ${fmtCentavos(somaTransf)}, ou ${fmtPercentual(somaTransf, totalSaidas)} de todas as saídas (${fmtCentavos(totalSaidas)}). Isso é movimentação de dinheiro, não consumo.`,
       evidencias: [
         ...transfPorDescricao.map(
-          (g) => `${g.chave}: ${plural(g.quantidade, "registro", "registros")}, ${fmtCentavos(g.total)} no total`,
+          (g) =>
+            `${g.chave}: ${plural(g.quantidade, "registro", "registros")}, ${fmtCentavos(g.total)} no total`,
         ),
         `Aparecem em ${listaMeses(mesesCom(transf))} de 2026`,
       ],
@@ -970,7 +1012,8 @@ export function calcularPadroes(): Padrao[] {
         ? `${plural(comida.length, "saída", "saídas")} de alimentação somam ${fmtCentavos(somaComida)}. ${maiorLoja.chave} responde por ${fmtCentavos(maiorLoja.total)} em ${plural(maiorLoja.quantidade, "registro", "registros")}, ou ${fmtPercentual(maiorLoja.total, somaComida)} da categoria.`
         : "Não há saídas de alimentação nos registros.",
       evidencias: lojasComida.map(
-        (g) => `${g.chave}: ${plural(g.quantidade, "registro", "registros")}, ${fmtCentavos(g.total)}`,
+        (g) =>
+          `${g.chave}: ${plural(g.quantidade, "registro", "registros")}, ${fmtCentavos(g.total)}`,
       ),
       registros: comida,
     },
@@ -1018,7 +1061,10 @@ function responderPendentes(i: Interpretacao): Resposta {
           },
         ]
       : [
-          { tipo: "texto", texto: `Há **${pendentes.length} pendentes**, separadas das confirmadas.` },
+          {
+            tipo: "texto",
+            texto: `Há **${pendentes.length} pendentes**, separadas das confirmadas.`,
+          },
           { tipo: "transacoes", titulo: "Pendentes", itens: pendentes, visiveis: pendentes.length },
         ];
   return resposta("pendentes", i.filtros, blocos, origemTransacoes(i.filtros, lista.length), [
@@ -1027,7 +1073,12 @@ function responderPendentes(i: Interpretacao): Resposta {
   ]);
 }
 
-function simples(intencao: Intencao, textos: string[], sugestoes: string[], aviso = false): Resposta {
+function simples(
+  intencao: Intencao,
+  textos: string[],
+  sugestoes: string[],
+  aviso = false,
+): Resposta {
   return {
     intencao,
     blocos: textos.map((texto, n) => ({ tipo: aviso && n === 0 ? "aviso" : "texto", texto })),
@@ -1104,7 +1155,12 @@ export function responder(pergunta: string, contexto: Contexto | null = null): R
           "**Ainda não sei responder isso.** Eu entendo perguntas sobre contas, saldos, dívidas, limites e transações deste recorte de dados.",
           "Experimente um destes caminhos, ou escreva o nome de uma loja, uma categoria ou um mês:",
         ],
-        ["Consultar saldos", "Últimas cinco transações", "Quanto gastei com alimentação?", "Resumo do período"],
+        [
+          "Consultar saldos",
+          "Últimas cinco transações",
+          "Quanto gastei com alimentação?",
+          "Resumo do período",
+        ],
       );
   }
 }

@@ -82,10 +82,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Banco Mirante" },
-      { name: "description", content: "Banco Mirante: converse com a Mira para entender saldos, dívidas e movimentações. Demonstração com dados fictícios." },
+      {
+        name: "description",
+        content:
+          "Banco Mirante: converse com a Mira para entender saldos, dívidas e movimentações. Demonstração com dados fictícios.",
+      },
       { name: "author", content: "Pedro Giffoni" },
       { property: "og:title", content: "Banco Mirante" },
-      { property: "og:description", content: "Converse com a Mira para entender saldos, dívidas e movimentações. Demonstração com dados fictícios." },
+      {
+        property: "og:description",
+        content:
+          "Converse com a Mira para entender saldos, dívidas e movimentações. Demonstração com dados fictícios.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

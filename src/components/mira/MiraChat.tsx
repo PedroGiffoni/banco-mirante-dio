@@ -46,8 +46,7 @@ interface Conversa {
 const ICONES: LucideIcon[] = [Landmark, Scale, Receipt, Utensils, FileText, TrendingUp];
 const ATRASO_MS = 450;
 
-const foco =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+const foco = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 const focoLateral =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-ring";
 
@@ -71,7 +70,9 @@ function Lateral({
       <div className="flex items-center gap-3 px-5 pt-6 pb-5">
         <Monograma className="size-10 shrink-0" />
         <div className="min-w-0">
-          <p className="font-display text-lg leading-tight font-extrabold tracking-tight">Banco Mirante</p>
+          <p className="font-display text-lg leading-tight font-extrabold tracking-tight">
+            Banco Mirante
+          </p>
           <p className="text-xs text-sidebar-muted">Seu dinheiro, com vista clara</p>
         </div>
       </div>
@@ -107,7 +108,10 @@ function Lateral({
                     aria-current={ativa ? "true" : undefined}
                     className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition ${focoLateral} ${ativa ? "bg-sidebar-accent text-sidebar-accent-foreground" : "text-sidebar-foreground hover:bg-sidebar-accent/60"}`}
                   >
-                    <MessageSquare aria-hidden="true" className="size-4 shrink-0 text-sidebar-muted" />
+                    <MessageSquare
+                      aria-hidden="true"
+                      className="size-4 shrink-0 text-sidebar-muted"
+                    />
                     <span className="min-w-0 truncate">{c.titulo}</span>
                   </button>
                 </li>
@@ -214,7 +218,9 @@ function RespostaMira({
             {r.blocos.map((b, i) => (
               <BlocoView key={i} bloco={b} />
             ))}
-            {r.origem && <p className="text-xs leading-relaxed text-muted-foreground">{r.origem}</p>}
+            {r.origem && (
+              <p className="text-xs leading-relaxed text-muted-foreground">{r.origem}</p>
+            )}
             {ultima && r.sugestoes.length > 0 && (
               <ul aria-label="Sugestões de próxima pergunta" className="flex flex-wrap gap-2 pt-1">
                 {r.sugestoes.map((s) => (
@@ -354,6 +360,7 @@ export function MiraChat() {
   conversasRef.current = conversas;
   const temporizador = useRef<ReturnType<typeof setTimeout> | null>(null);
   const ultimaPergunta = useRef<HTMLDivElement>(null);
+  const painel = useRef<HTMLElement>(null);
   const novoId = (prefixo: string) => `${prefixo}-${++contador.current}`;
 
   useEffect(
@@ -369,8 +376,21 @@ export function MiraChat() {
   const totalMensagens = mensagens.length;
 
   useEffect(() => {
-    if (totalMensagens > 0)
-      ultimaPergunta.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+    // Mover apenas a conversa mantém o cabeçalho e o aviso de demonstração visíveis.
+    const area = painel.current;
+    if (!area) return;
+    const pergunta = ultimaPergunta.current;
+    if (!pergunta) {
+      area.scrollTop = 0;
+      return;
+    }
+    const deslocamento = pergunta.getBoundingClientRect().top - area.getBoundingClientRect().top;
+    area.scrollTo({
+      top: area.scrollTop + deslocamento - 16,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
   }, [totalMensagens, ativaId]);
 
   const acrescentar = (conversaId: string, mensagem: Mensagem) =>
@@ -419,7 +439,9 @@ export function MiraChat() {
     if (ocupado || !ativaId) return;
     const id = ativaId;
     setConversas((lista) =>
-      lista.map((c) => (c.id === id ? { ...c, mensagens: c.mensagens.filter((x) => x.id !== m.id) } : c)),
+      lista.map((c) =>
+        c.id === id ? { ...c, mensagens: c.mensagens.filter((x) => x.id !== m.id) } : c,
+      ),
     );
     calcular(id, m.pergunta);
   };
@@ -450,7 +472,7 @@ export function MiraChat() {
   const indiceUltimaPergunta = mensagens.map((m) => m.papel).lastIndexOf("usuario");
 
   return (
-    <div className="flex h-dvh overflow-hidden bg-background">
+    <div className="fixed inset-0 flex h-dvh overflow-hidden bg-background">
       <aside aria-label="Banco Mirante" className="hidden w-72 shrink-0 lg:block">
         {lateral}
       </aside>
@@ -469,7 +491,7 @@ export function MiraChat() {
       </Sheet>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-3 border-b border-border/70 px-3 py-2.5 sm:px-5">
+        <header className="flex shrink-0 items-center gap-2 border-b border-border/70 px-3 py-2.5 min-[380px]:gap-3 sm:px-5">
           <button
             type="button"
             onClick={() => setMenuAberto(true)}
@@ -478,9 +500,11 @@ export function MiraChat() {
           >
             <Menu aria-hidden="true" className="size-5" />
           </button>
-          <AvatarMira className="size-9 shrink-0" />
+          <AvatarMira className="hidden size-9 shrink-0 min-[360px]:flex" />
           <div className="min-w-0 flex-1">
-            <h1 className="font-display text-lg leading-tight font-extrabold tracking-tight">Mira</h1>
+            <h1 className="font-display text-lg leading-tight font-extrabold tracking-tight">
+              Mira
+            </h1>
             <p className="hidden truncate text-xs text-muted-foreground sm:block">
               Assistente do Banco Mirante · só consulta
             </p>
@@ -490,12 +514,17 @@ export function MiraChat() {
           </p>
         </header>
 
-        <main className="min-h-0 flex-1 overflow-y-auto" tabIndex={-1}>
+        <main ref={painel} className="min-h-0 flex-1 overflow-y-auto" tabIndex={-1}>
           <div className="mx-auto w-full max-w-[760px] px-4 pb-6">
             {mensagens.length === 0 ? (
               <BoasVindas aoEnviar={enviar} />
             ) : (
-              <div role="log" aria-live="polite" aria-label="Conversa com a Mira" className="space-y-6 py-6">
+              <div
+                role="log"
+                aria-live="polite"
+                aria-label="Conversa com a Mira"
+                className="space-y-6 py-6"
+              >
                 {mensagens.map((m, i) =>
                   m.papel === "usuario" ? (
                     <div

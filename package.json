@@ -1,5 +1,5 @@
 {
-  "name": "tanstack_start_ts",
+  "name": "banco-mirante-dio",
   "private": true,
   "sideEffects": false,
   "type": "module",
@@ -11,6 +11,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
+    "test:e2e": "node scripts/navegador.mjs",
     "test:watch": "vitest"
   },
   "overrides": {
@@ -89,6 +90,7 @@
     "globals": "^15.15.0",
     "jsdom": "^20.0.3",
     "nitro": "3.0.260603-beta",
+    "playwright-core": "1.65.0",
     "prettier": "^3.7.3",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.73.0",

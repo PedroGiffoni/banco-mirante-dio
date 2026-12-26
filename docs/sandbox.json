@@ -1,0 +1,629 @@
+{
+  "source": "Plaid Sandbox",
+  "start": "2026-09-28",
+  "end": "2026-12-26",
+  "accounts": [
+    {
+      "id": "c1",
+      "name": "Plaid Checking",
+      "type": "depository",
+      "subtype": "checking",
+      "currency": "USD",
+      "current": 110,
+      "available": 100,
+      "limit": null
+    },
+    {
+      "id": "c2",
+      "name": "Plaid Saving",
+      "type": "depository",
+      "subtype": "savings",
+      "currency": "USD",
+      "current": 210,
+      "available": 200,
+      "limit": null
+    },
+    {
+      "id": "c3",
+      "name": "Plaid CD",
+      "type": "depository",
+      "subtype": "cd",
+      "currency": "USD",
+      "current": 1000,
+      "available": null,
+      "limit": null
+    },
+    {
+      "id": "c4",
+      "name": "Plaid Credit Card",
+      "type": "credit",
+      "subtype": "credit card",
+      "currency": "USD",
+      "current": 410,
+      "available": null,
+      "limit": 2000
+    },
+    {
+      "id": "c5",
+      "name": "Plaid Money Market",
+      "type": "depository",
+      "subtype": "money market",
+      "currency": "USD",
+      "current": 43200,
+      "available": 43200,
+      "limit": null
+    },
+    {
+      "id": "c6",
+      "name": "Plaid IRA",
+      "type": "investment",
+      "subtype": "ira",
+      "currency": "USD",
+      "current": 320.76,
+      "available": null,
+      "limit": null
+    },
+    {
+      "id": "c7",
+      "name": "Plaid 401k",
+      "type": "investment",
+      "subtype": "401k",
+      "currency": "USD",
+      "current": 23631.9805,
+      "available": null,
+      "limit": null
+    },
+    {
+      "id": "c8",
+      "name": "Plaid Student Loan",
+      "type": "loan",
+      "subtype": "student",
+      "currency": "USD",
+      "current": 65262,
+      "available": null,
+      "limit": null
+    },
+    {
+      "id": "c9",
+      "name": "Plaid Mortgage",
+      "type": "loan",
+      "subtype": "mortgage",
+      "currency": "USD",
+      "current": 56302.06,
+      "available": null,
+      "limit": null
+    },
+    {
+      "id": "c10",
+      "name": "Plaid HSA",
+      "type": "depository",
+      "subtype": "hsa",
+      "currency": "USD",
+      "current": 6009,
+      "available": 6009,
+      "limit": null
+    },
+    {
+      "id": "c11",
+      "name": "Plaid Cash Management",
+      "type": "depository",
+      "subtype": "cash management",
+      "currency": "USD",
+      "current": 12060,
+      "available": 12060,
+      "limit": null
+    },
+    {
+      "id": "c12",
+      "name": "Plaid Auto Loan",
+      "type": "loan",
+      "subtype": "auto",
+      "currency": "USD",
+      "current": 23211.33,
+      "available": null,
+      "limit": null
+    },
+    {
+      "id": "c13",
+      "name": "Plaid Home Equity Line of Credit",
+      "type": "loan",
+      "subtype": "home equity",
+      "currency": "USD",
+      "current": 13500.5,
+      "available": 47647.5,
+      "limit": 61148
+    },
+    {
+      "id": "c14",
+      "name": "Plaid Business Credit Card",
+      "type": "credit",
+      "subtype": "credit card",
+      "currency": "USD",
+      "current": 5020,
+      "available": 4980,
+      "limit": 10000
+    }
+  ],
+  "transactions": [
+    {
+      "account": "c4",
+      "date": "2026-12-25",
+      "description": "United Airlines",
+      "merchant": "United Airlines",
+      "amount": 500,
+      "currency": "USD",
+      "pending": false,
+      "category": "TRAVEL"
+    },
+    {
+      "account": "c1",
+      "date": "2026-12-23",
+      "description": "Uber 072515 SF**POOL**",
+      "merchant": "Uber",
+      "amount": 6.33,
+      "currency": "USD",
+      "pending": false,
+      "category": "TRANSPORTATION"
+    },
+    {
+      "account": "c4",
+      "date": "2026-12-20",
+      "description": "Tectra Inc",
+      "merchant": null,
+      "amount": 500,
+      "currency": "USD",
+      "pending": false,
+      "category": "RENT_AND_UTILITIES"
+    },
+    {
+      "account": "c4",
+      "date": "2026-12-19",
+      "description": "AUTOMATIC PAYMENT - THANK",
+      "merchant": null,
+      "amount": 2078.5,
+      "currency": "USD",
+      "pending": false,
+      "category": "LOAN_PAYMENTS"
+    },
+    {
+      "account": "c4",
+      "date": "2026-12-19",
+      "description": "KFC",
+      "merchant": "KFC",
+      "amount": 500,
+      "currency": "USD",
+      "pending": false,
+      "category": "FOOD_AND_DRINK"
+    },
+    {
+      "account": "c4",
+      "date": "2026-12-19",
+      "description": "Madison Bicycle Shop",
+      "merchant": null,
+      "amount": 500,
+      "currency": "USD",
+      "pending": false,
+      "category": "TRANSPORTATION"
+    },
+    {
+      "account": "c2",
+      "date": "2026-12-10",
+      "description": "CREDIT CARD 3333 PAYMENT *//",
+      "merchant": null,
+      "amount": 25,
+      "currency": "USD",
+      "pending": false,
+      "category": "LOAN_PAYMENTS"
+    },
+    {
+      "account": "c1",
+      "date": "2026-12-10",
+      "description": "Uber 063015 SF**POOL**",
+      "merchant": "Uber",
+      "amount": 5.4,
+      "currency": "USD",
+      "pending": false,
+      "category": "TRANSPORTATION"
+    },
+    {
+      "account": "c5",
+      "date": "2026-12-09",
+      "description": "ACH Electronic CreditGUSTO PAY 123456",
+      "merchant": null,
+      "amount": 5850,
+      "currency": "USD",
+      "pending": false,
+      "category": "TRANSFER_OUT"
+    },
+    {
+      "account": "c3",
+      "date": "2026-12-09",
+      "description": "CD DEPOSIT .INITIAL.",
+      "merchant": null,
+      "amount": 1000,
+      "currency": "USD",
+      "pending": false,
+      "category": "TRANSFER_OUT"
+    },
+    {
+      "account": "c4",
+      "date": "2026-12-08",
+      "description": "Touchstone Climbing",
+      "merchant": null,
+      "amount": 78.5,
+      "currency": "USD",
+      "pending": false,
+      "category": "PERSONAL_CARE"
+    },
+    {
+      "account": "c1",
+      "date": "2026-12-08",
+      "description": "United Airlines",
+      "merchant": "United Airlines",
+      "amount": -500,
+      "currency": "USD",
+      "pending": false,
+      "category": "TRAVEL"
+    },
+    {
+      "account": "c1",
+      "date": "2026-12-07",
+      "description": "McDonald's",
+      "merchant": "McDonald's",
+      "amount": 12,
+      "currency": "USD",
+      "pending": false,
+      "category": "FOOD_AND_DRINK"
+    },
+    {
+      "account": "c1",
+      "date": "2026-12-07",
+      "description": "Starbucks",
+      "merchant": "Starbucks",
+      "amount": 4.33,
+      "currency": "USD",
+      "pending": false,
+      "category": "FOOD_AND_DRINK"
+    },
+    {
+      "account": "c1",
+      "date": "2026-12-06",
+      "description": "SparkFun",
+      "merchant": "FUN",
+      "amount": 89.4,
+      "currency": "USD",
+      "pending": false,
+      "category": "GENERAL_MERCHANDISE"
+    },
+    {
+      "account": "c2",
+      "date": "2026-12-05",
+      "description": "INTRST PYMNT",
+      "merchant": null,
+      "amount": -4.22,
+      "currency": "USD",
+      "pending": false,
+      "category": "TRANSFER_IN"
+    },
+    {
+      "account": "c4",
+      "date": "2026-11-25",
+      "description": "United Airlines",
+      "merchant": "United Airlines",
+      "amount": 500,
+      "currency": "USD",
+      "pending": false,
+      "category": "TRAVEL"
+    },
+    {
+      "account": "c1",
+      "date": "2026-11-23",
+      "description": "Uber 072515 SF**POOL**",
+      "merchant": "Uber",
+      "amount": 6.33,
+      "currency": "USD",
+      "pending": false,
+      "category": "TRANSPORTATION"
+    },
+    {
+      "account": "c4",
+      "date": "2026-11-20",
+      "description": "Tectra Inc",
+      "merchant": null,
+      "amount": 500,
+      "currency": "USD",
+      "pending": false,
+      "category": "RENT_AND_UTILITIES"
+    },
+    {
+      "account": "c4",
+      "date": "2026-11-19",
+      "description": "AUTOMATIC PAYMENT - THANK",
+      "merchant": null,
+      "amount": 2078.5,
+      "currency": "USD",
+      "pending": false,
+      "category": "LOAN_PAYMENTS"
+    },
+    {
+      "account": "c4",
+      "date": "2026-11-19",
+      "description": "KFC",
+      "merchant": "KFC",
+      "amount": 500,
+      "currency": "USD",
+      "pending": false,
+      "category": "FOOD_AND_DRINK"
+    },
+    {
+      "account": "c4",
+      "date": "2026-11-19",
+      "description": "Madison Bicycle Shop",
+      "merchant": null,
+      "amount": 500,
+      "currency": "USD",
+      "pending": false,
+      "category": "TRANSPORTATION"
+    },
+    {
+      "account": "c2",
+      "date": "2026-11-10",
+      "description": "CREDIT CARD 3333 PAYMENT *//",
+      "merchant": null,
+      "amount": 25,
+      "currency": "USD",
+      "pending": false,
+      "category": "LOAN_PAYMENTS"
+    },
+    {
+      "account": "c1",
+      "date": "2026-11-10",
+      "description": "Uber 063015 SF**POOL**",
+      "merchant": "Uber",
+      "amount": 5.4,
+      "currency": "USD",
+      "pending": false,
+      "category": "TRANSPORTATION"
+    },
+    {
+      "account": "c5",
+      "date": "2026-11-09",
+      "description": "ACH Electronic CreditGUSTO PAY 123456",
+      "merchant": null,
+      "amount": 5850,
+      "currency": "USD",
+      "pending": false,
+      "category": "TRANSFER_OUT"
+    },
+    {
+      "account": "c3",
+      "date": "2026-11-09",
+      "description": "CD DEPOSIT .INITIAL.",
+      "merchant": null,
+      "amount": 1000,
+      "currency": "USD",
+      "pending": false,
+      "category": "TRANSFER_OUT"
+    },
+    {
+      "account": "c4",
+      "date": "2026-11-08",
+      "description": "Touchstone Climbing",
+      "merchant": null,
+      "amount": 78.5,
+      "currency": "USD",
+      "pending": false,
+      "category": "PERSONAL_CARE"
+    },
+    {
+      "account": "c1",
+      "date": "2026-11-08",
+      "description": "United Airlines",
+      "merchant": "United Airlines",
+      "amount": -500,
+      "currency": "USD",
+      "pending": false,
+      "category": "TRAVEL"
+    },
+    {
+      "account": "c1",
+      "date": "2026-11-07",
+      "description": "McDonald's",
+      "merchant": "McDonald's",
+      "amount": 12,
+      "currency": "USD",
+      "pending": false,
+      "category": "FOOD_AND_DRINK"
+    },
+    {
+      "account": "c1",
+      "date": "2026-11-07",
+      "description": "Starbucks",
+      "merchant": "Starbucks",
+      "amount": 4.33,
+      "currency": "USD",
+      "pending": false,
+      "category": "FOOD_AND_DRINK"
+    },
+    {
+      "account": "c1",
+      "date": "2026-11-06",
+      "description": "SparkFun",
+      "merchant": "FUN",
+      "amount": 89.4,
+      "currency": "USD",
+      "pending": false,
+      "category": "GENERAL_MERCHANDISE"
+    },
+    {
+      "account": "c2",
+      "date": "2026-11-05",
+      "description": "INTRST PYMNT",
+      "merchant": null,
+      "amount": -4.22,
+      "currency": "USD",
+      "pending": false,
+      "category": "TRANSFER_IN"
+    },
+    {
+      "account": "c4",
+      "date": "2026-10-26",
+      "description": "United Airlines",
+      "merchant": "United Airlines",
+      "amount": 500,
+      "currency": "USD",
+      "pending": false,
+      "category": "TRAVEL"
+    },
+    {
+      "account": "c1",
+      "date": "2026-10-24",
+      "description": "Uber 072515 SF**POOL**",
+      "merchant": "Uber",
+      "amount": 6.33,
+      "currency": "USD",
+      "pending": false,
+      "category": "TRANSPORTATION"
+    },
+    {
+      "account": "c4",
+      "date": "2026-10-21",
+      "description": "Tectra Inc",
+      "merchant": null,
+      "amount": 500,
+      "currency": "USD",
+      "pending": false,
+      "category": "RENT_AND_UTILITIES"
+    },
+    {
+      "account": "c4",
+      "date": "2026-10-20",
+      "description": "AUTOMATIC PAYMENT - THANK",
+      "merchant": null,
+      "amount": 2078.5,
+      "currency": "USD",
+      "pending": false,
+      "category": "LOAN_PAYMENTS"
+    },
+    {
+      "account": "c4",
+      "date": "2026-10-20",
+      "description": "KFC",
+      "merchant": "KFC",
+      "amount": 500,
+      "currency": "USD",
+      "pending": false,
+      "category": "FOOD_AND_DRINK"
+    },
+    {
+      "account": "c4",
+      "date": "2026-10-20",
+      "description": "Madison Bicycle Shop",
+      "merchant": null,
+      "amount": 500,
+      "currency": "USD",
+      "pending": false,
+      "category": "TRANSPORTATION"
+    },
+    {
+      "account": "c2",
+      "date": "2026-10-11",
+      "description": "CREDIT CARD 3333 PAYMENT *//",
+      "merchant": null,
+      "amount": 25,
+      "currency": "USD",
+      "pending": false,
+      "category": "LOAN_PAYMENTS"
+    },
+    {
+      "account": "c1",
+      "date": "2026-10-11",
+      "description": "Uber 063015 SF**POOL**",
+      "merchant": "Uber",
+      "amount": 5.4,
+      "currency": "USD",
+      "pending": false,
+      "category": "TRANSPORTATION"
+    },
+    {
+      "account": "c5",
+      "date": "2026-10-10",
+      "description": "ACH Electronic CreditGUSTO PAY 123456",
+      "merchant": null,
+      "amount": 5850,
+      "currency": "USD",
+      "pending": false,
+      "category": "TRANSFER_OUT"
+    },
+    {
+      "account": "c3",
+      "date": "2026-10-10",
+      "description": "CD DEPOSIT .INITIAL.",
+      "merchant": null,
+      "amount": 1000,
+      "currency": "USD",
+      "pending": false,
+      "category": "TRANSFER_OUT"
+    },
+    {
+      "account": "c4",
+      "date": "2026-10-09",
+      "description": "Touchstone Climbing",
+      "merchant": null,
+      "amount": 78.5,
+      "currency": "USD",
+      "pending": false,
+      "category": "PERSONAL_CARE"
+    },
+    {
+      "account": "c1",
+      "date": "2026-10-09",
+      "description": "United Airlines",
+      "merchant": "United Airlines",
+      "amount": -500,
+      "currency": "USD",
+      "pending": false,
+      "category": "TRAVEL"
+    },
+    {
+      "account": "c1",
+      "date": "2026-10-08",
+      "description": "McDonald's",
+      "merchant": "McDonald's",
+      "amount": 12,
+      "currency": "USD",
+      "pending": false,
+      "category": "FOOD_AND_DRINK"
+    },
+    {
+      "account": "c1",
+      "date": "2026-10-08",
+      "description": "Starbucks",
+      "merchant": "Starbucks",
+      "amount": 4.33,
+      "currency": "USD",
+      "pending": false,
+      "category": "FOOD_AND_DRINK"
+    },
+    {
+      "account": "c1",
+      "date": "2026-10-07",
+      "description": "SparkFun",
+      "merchant": "FUN",
+      "amount": 89.4,
+      "currency": "USD",
+      "pending": false,
+      "category": "GENERAL_MERCHANDISE"
+    },
+    {
+      "account": "c2",
+      "date": "2026-10-06",
+      "description": "INTRST PYMNT",
+      "merchant": null,
+      "amount": -4.22,
+      "currency": "USD",
+      "pending": false,
+      "category": "TRANSFER_IN"
+    }
+  ]
+}

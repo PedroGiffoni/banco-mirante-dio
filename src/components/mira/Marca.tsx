@@ -73,9 +73,18 @@ export function Paisagem({ className }: { className?: string }) {
       </g>
       <path d="M0 184 C190 180 390 142 570 82 S725 26 760 18 V260 H0 Z" className="fill-serra-1" />
       <path d="M0 204 C200 200 405 170 585 116 S730 64 760 56 V260 H0 Z" className="fill-serra-2" />
-      <path d="M0 222 C215 220 420 196 600 150 S735 104 760 96 V260 H0 Z" className="fill-serra-3" />
-      <path d="M0 238 C235 238 440 220 620 184 S740 146 760 138 V260 H0 Z" fill="url(#vermelho-mirante)" />
-      <path d="M0 250 C260 252 470 242 640 214 S745 186 760 180 V260 H0 Z" className="fill-serra-5" />
+      <path
+        d="M0 222 C215 220 420 196 600 150 S735 104 760 96 V260 H0 Z"
+        className="fill-serra-3"
+      />
+      <path
+        d="M0 238 C235 238 440 220 620 184 S740 146 760 138 V260 H0 Z"
+        fill="url(#vermelho-mirante)"
+      />
+      <path
+        d="M0 250 C260 252 470 242 640 214 S745 186 760 180 V260 H0 Z"
+        className="fill-serra-5"
+      />
       <path d="M0 258 C280 260 500 256 665 240 S750 224 760 220 V260 H0 Z" className="fill-vinho" />
     </svg>
   );

@@ -66,7 +66,9 @@ function Contas({ grupos }: { grupos: GrupoContas[] }) {
                 return (
                   <li key={c.id} className="px-4 py-3">
                     <p className="font-medium">{c.nome}</p>
-                    <p className="text-xs text-muted-foreground">{SUBTIPOS[c.subtipo] ?? c.subtipo}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {SUBTIPOS[c.subtipo] ?? c.subtipo}
+                    </p>
                     <dl className="mt-2 grid grid-cols-1 gap-x-4 gap-y-1 sm:grid-cols-3">
                       {campos.map(([rotulo, valor]) => (
                         <div
@@ -172,7 +174,13 @@ function Transacoes({
   );
 }
 
-function Barras({ titulo, itens }: { titulo: string; itens: Extract<Bloco, { tipo: "barras" }>["itens"] }) {
+function Barras({
+  titulo,
+  itens,
+}: {
+  titulo: string;
+  itens: Extract<Bloco, { tipo: "barras" }>["itens"];
+}) {
   const maior = Math.max(...itens.map((i) => i.valor), 1);
   return (
     <section aria-label={titulo}>
@@ -218,7 +226,9 @@ function Padroes({ itens }: { itens: Padrao[] }) {
                 <p className="mt-1 text-sm text-foreground/90">{p.resumo}</p>
               </div>
             </div>
-            <p className="mt-3 text-xs font-medium text-muted-foreground">Evidências nos registros</p>
+            <p className="mt-3 text-xs font-medium text-muted-foreground">
+              Evidências nos registros
+            </p>
             <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm marker:text-serra-3">
               {p.evidencias.map((e) => (
                 <li key={e}>{e}</li>
@@ -245,7 +255,11 @@ export function BlocoView({ bloco }: { bloco: Bloco }) {
     case "aviso":
       return (
         <div className="flex gap-3 rounded-2xl border border-rosa bg-rosa-soft px-4 py-3 text-rosa-foreground">
-          <Info aria-hidden="true" strokeWidth={2.25} className="mt-0.5 size-4 shrink-0 text-primary" />
+          <Info
+            aria-hidden="true"
+            strokeWidth={2.25}
+            className="mt-0.5 size-4 shrink-0 text-primary"
+          />
           <p className="text-sm leading-relaxed">
             <Rico texto={bloco.texto} />
           </p>
@@ -255,9 +269,14 @@ export function BlocoView({ bloco }: { bloco: Bloco }) {
       return (
         <dl className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {bloco.itens.map((m) => (
-            <div key={m.rotulo} className="rounded-2xl border border-border bg-card px-4 py-3 shadow-soft">
+            <div
+              key={m.rotulo}
+              className="rounded-2xl border border-border bg-card px-4 py-3 shadow-soft"
+            >
               <dt className="text-xs text-muted-foreground">{m.rotulo}</dt>
-              <dd className="mt-0.5 font-display text-xl font-extrabold tracking-tight tabular-nums">{m.valor}</dd>
+              <dd className="mt-0.5 font-display text-xl font-extrabold tracking-tight tabular-nums">
+                {m.valor}
+              </dd>
               {m.nota && <dd className="mt-0.5 text-xs text-muted-foreground">{m.nota}</dd>}
             </div>
           ))}

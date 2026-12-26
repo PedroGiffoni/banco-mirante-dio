@@ -22,14 +22,22 @@ function Secao({ titulo, children }: { titulo: string; children: React.ReactNode
   );
 }
 
-export function SobreDados({ aberto, aoMudar }: { aberto: boolean; aoMudar: (v: boolean) => void }) {
+export function SobreDados({
+  aberto,
+  aoMudar,
+}: {
+  aberto: boolean;
+  aoMudar: (v: boolean) => void;
+}) {
   const conferencias = useMemo(validarFonte, []);
   const codigos = Object.keys(CATEGORIAS) as CodigoCategoria[];
   return (
     <Dialog open={aberto} onOpenChange={aoMudar}>
       <DialogContent className="max-h-[88dvh] max-w-2xl overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="font-display text-xl font-extrabold tracking-tight">Sobre os dados</DialogTitle>
+          <DialogTitle className="font-display text-xl font-extrabold tracking-tight">
+            Sobre os dados
+          </DialogTitle>
           <DialogDescription>
             Demonstração com dados fictícios. Nenhuma informação pessoal real é usada.
           </DialogDescription>
@@ -55,7 +63,8 @@ export function SobreDados({ aberto, aoMudar }: { aberto: boolean; aoMudar: (v: 
               </li>
               <li>
                 Os dados ficam guardados no próprio app. Nada é atualizado ao vivo, e a Mira não usa
-                inteligência artificial externa: as respostas são contas feitas sobre estes registros.
+                inteligência artificial externa: as respostas são contas feitas sobre estes
+                registros.
               </li>
               <li>As conversas ficam só na memória desta sessão e somem ao recarregar a página.</li>
             </ul>
@@ -63,12 +72,23 @@ export function SobreDados({ aberto, aoMudar }: { aberto: boolean; aoMudar: (v: 
 
           <Secao titulo="Como a Mira lê os números">
             <ul className="list-disc space-y-1 pl-5 text-foreground/90">
-              <li>Valor positivo é saída; valor negativo é entrada. Os sinais da fonte são mantidos.</li>
-              <li>Transações são somadas em centavos. Saldos mantêm a precisão da fonte e só a exibição é arredondada.</li>
-              <li>Saldo atual, disponível, dívidas e limites aparecem separados. Crédito disponível de cartão não é dinheiro em conta.</li>
+              <li>
+                Valor positivo é saída; valor negativo é entrada. Os sinais da fonte são mantidos.
+              </li>
+              <li>
+                Transações são somadas em centavos. Saldos mantêm a precisão da fonte e só a
+                exibição é arredondada.
+              </li>
+              <li>
+                Saldo atual, disponível, dívidas e limites aparecem separados. Crédito disponível de
+                cartão não é dinheiro em conta.
+              </li>
               <li>Transferências e pagamentos de dívida não contam como consumo.</li>
               <li>Em datas iguais, vale a ordem em que os registros vieram da fonte.</li>
-              <li>Campo vazio na fonte aparece como “Não informado”. O comerciante é mostrado como veio.</li>
+              <li>
+                Campo vazio na fonte aparece como “Não informado”. O comerciante é mostrado como
+                veio.
+              </li>
               <li>“Hoje” é sempre {fmtData(ORIGEM.janelaFim)}, o fim da janela pesquisada.</li>
             </ul>
           </Secao>
@@ -76,7 +96,10 @@ export function SobreDados({ aberto, aoMudar }: { aberto: boolean; aoMudar: (v: 
           <Secao titulo="Conferência dos dados">
             <ul className="divide-y divide-border rounded-xl border border-border">
               {conferencias.map((c) => (
-                <li key={c.rotulo} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 px-3 py-2">
+                <li
+                  key={c.rotulo}
+                  className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 px-3 py-2"
+                >
                   {c.ok ? (
                     <Check aria-label="Confere" className="mt-0.5 size-4 text-entrada" />
                   ) : (
@@ -99,9 +122,15 @@ export function SobreDados({ aberto, aoMudar }: { aberto: boolean; aoMudar: (v: 
               <table className="w-full text-left">
                 <thead className="bg-muted text-xs text-muted-foreground">
                   <tr>
-                    <th scope="col" className="px-3 py-2 font-medium">Como aparece</th>
-                    <th scope="col" className="px-3 py-2 font-medium">Código original</th>
-                    <th scope="col" className="px-3 py-2 text-right font-medium">Registros</th>
+                    <th scope="col" className="px-3 py-2 font-medium">
+                      Como aparece
+                    </th>
+                    <th scope="col" className="px-3 py-2 font-medium">
+                      Código original
+                    </th>
+                    <th scope="col" className="px-3 py-2 text-right font-medium">
+                      Registros
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
@@ -124,10 +153,18 @@ export function SobreDados({ aberto, aoMudar }: { aberto: boolean; aoMudar: (v: 
               <table className="w-full text-left">
                 <thead className="bg-muted text-xs text-muted-foreground">
                   <tr>
-                    <th scope="col" className="px-3 py-2 font-medium">Conta</th>
-                    <th scope="col" className="px-3 py-2 text-right font-medium">Atual</th>
-                    <th scope="col" className="px-3 py-2 text-right font-medium">Disponível</th>
-                    <th scope="col" className="px-3 py-2 text-right font-medium">Limite</th>
+                    <th scope="col" className="px-3 py-2 font-medium">
+                      Conta
+                    </th>
+                    <th scope="col" className="px-3 py-2 text-right font-medium">
+                      Atual
+                    </th>
+                    <th scope="col" className="px-3 py-2 text-right font-medium">
+                      Disponível
+                    </th>
+                    <th scope="col" className="px-3 py-2 text-right font-medium">
+                      Limite
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
