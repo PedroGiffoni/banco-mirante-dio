@@ -29,10 +29,13 @@ export function SobreDados({ aberto, aoMudar }: { aberto: boolean; aoMudar: (v: 
     <Dialog open={aberto} onOpenChange={aoMudar}>
       <DialogContent className="max-h-[88dvh] max-w-2xl overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="font-display text-xl">Sobre os dados</DialogTitle>
+          <DialogTitle className="font-display text-xl font-extrabold tracking-tight">Sobre os dados</DialogTitle>
           <DialogDescription>
             Demonstração com dados fictícios. Nenhuma informação pessoal real é usada.
           </DialogDescription>
+          <p className="w-fit rounded-full border border-rosa bg-rosa-soft px-3 py-1 text-xs font-bold text-rosa-foreground">
+            Projeto educacional independente · Bradesco × DIO
+          </p>
         </DialogHeader>
 
         <div className="space-y-6 text-sm">

@@ -185,9 +185,9 @@ function Barras({ titulo, itens }: { titulo: string; itens: Extract<Bloco, { tip
                 <span className="min-w-0 truncate font-medium">{i.rotulo}</span>
                 <span className="shrink-0 font-medium tabular-nums">{i.valorTexto}</span>
               </div>
-              <div className="mt-1.5 h-2.5 rounded-full bg-muted" aria-hidden="true">
+              <div className="mt-1.5 h-3 rounded-full bg-secondary" aria-hidden="true">
                 <div
-                  className="h-full rounded-full bg-chart-1"
+                  className="barra-mirante h-full rounded-full"
                   style={{ width: `${Math.max((i.valor / maior) * 100, 1.5)}%` }}
                 />
               </div>
@@ -209,7 +209,7 @@ function Padroes({ itens }: { itens: Padrao[] }) {
             <div className="flex gap-3">
               <span
                 aria-hidden="true"
-                className="flex size-7 shrink-0 items-center justify-center rounded-full bg-amber-soft text-sm font-semibold text-amber-foreground"
+                className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground"
               >
                 {n + 1}
               </span>
@@ -244,8 +244,8 @@ export function BlocoView({ bloco }: { bloco: Bloco }) {
       );
     case "aviso":
       return (
-        <div className="flex gap-3 rounded-2xl border border-amber/60 bg-amber-soft px-4 py-3 text-amber-foreground">
-          <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+        <div className="flex gap-3 rounded-2xl border border-rosa bg-rosa-soft px-4 py-3 text-rosa-foreground">
+          <Info aria-hidden="true" strokeWidth={2.25} className="mt-0.5 size-4 shrink-0 text-primary" />
           <p className="text-sm leading-relaxed">
             <Rico texto={bloco.texto} />
           </p>
@@ -257,7 +257,7 @@ export function BlocoView({ bloco }: { bloco: Bloco }) {
           {bloco.itens.map((m) => (
             <div key={m.rotulo} className="rounded-2xl border border-border bg-card px-4 py-3 shadow-soft">
               <dt className="text-xs text-muted-foreground">{m.rotulo}</dt>
-              <dd className="mt-0.5 font-display text-xl font-semibold tabular-nums">{m.valor}</dd>
+              <dd className="mt-0.5 font-display text-xl font-extrabold tracking-tight tabular-nums">{m.valor}</dd>
               {m.nota && <dd className="mt-0.5 text-xs text-muted-foreground">{m.nota}</dd>}
             </div>
           ))}

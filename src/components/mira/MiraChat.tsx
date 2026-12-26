@@ -67,11 +67,11 @@ function Lateral({
   aoSobre: () => void;
 }) {
   return (
-    <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
+    <div className="lateral-mirante flex h-full flex-col text-sidebar-foreground">
       <div className="flex items-center gap-3 px-5 pt-6 pb-5">
         <Monograma className="size-10 shrink-0" />
         <div className="min-w-0">
-          <p className="font-display text-lg leading-tight font-semibold">Banco Mirante</p>
+          <p className="font-display text-lg leading-tight font-extrabold tracking-tight">Banco Mirante</p>
           <p className="text-xs text-sidebar-muted">Seu dinheiro, com vista clara</p>
         </div>
       </div>
@@ -80,7 +80,7 @@ function Lateral({
         <button
           type="button"
           onClick={aoNova}
-          className={`flex w-full items-center justify-center gap-2 rounded-xl bg-sidebar-primary px-4 py-2.5 text-sm font-semibold text-sidebar-primary-foreground transition hover:brightness-105 ${focoLateral}`}
+          className={`flex w-full items-center justify-center gap-2 rounded-full bg-sidebar-primary px-4 py-2.5 text-sm font-bold text-sidebar-primary-foreground shadow-soft transition hover:bg-sidebar-primary/90 ${focoLateral}`}
         >
           <Plus aria-hidden="true" className="size-4" />
           Nova conversa
@@ -150,11 +150,11 @@ function Digitando() {
     <div className="mira-entra flex items-center gap-3" role="status">
       <AvatarMira className="size-8 shrink-0" />
       <span className="sr-only">Mira está consultando os registros…</span>
-      <span aria-hidden="true" className="flex gap-1.5 rounded-full bg-muted px-4 py-3">
+      <span aria-hidden="true" className="flex gap-1.5 rounded-full bg-secondary px-4 py-3">
         {[0, 1, 2].map((n) => (
           <span
             key={n}
-            className="mira-ponto size-1.5 rounded-full bg-muted-foreground"
+            className="mira-ponto size-1.5 rounded-full bg-primary"
             style={{ animationDelay: `${n * 0.15}s` }}
           />
         ))}
@@ -241,11 +241,11 @@ function RespostaMira({
 function BoasVindas({ aoEnviar }: { aoEnviar: (texto: string) => void }) {
   return (
     <div className="mira-entra pt-6 pb-4 sm:pt-10">
-      <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+      <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
         Olá, Pedro! Sou a Mira.
       </h2>
       <p className="mt-2 text-lg text-muted-foreground">O que você quer entender hoje?</p>
-      <Paisagem className="mt-6 h-40 w-full rounded-3xl sm:h-52" />
+      <Paisagem className="mt-6 h-40 w-full rounded-3xl border border-border sm:h-52" />
       <ul className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         {SUGESTOES_INICIAIS.map((s, i) => {
           const Icone = ICONES[i] ?? MessageSquare;
@@ -256,8 +256,8 @@ function BoasVindas({ aoEnviar }: { aoEnviar: (texto: string) => void }) {
                 onClick={() => aoEnviar(s)}
                 className={`group flex w-full items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3.5 text-left shadow-soft transition hover:border-primary/50 hover:bg-accent ${foco}`}
               >
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-secondary text-secondary-foreground">
-                  <Icone aria-hidden="true" className="size-4.5" />
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-card text-primary">
+                  <Icone aria-hidden="true" strokeWidth={1.75} className="size-4.5" />
                 </span>
                 <span className="min-w-0 flex-1 font-medium">{s}</span>
                 <ArrowRight
@@ -480,12 +480,12 @@ export function MiraChat() {
           </button>
           <AvatarMira className="size-9 shrink-0" />
           <div className="min-w-0 flex-1">
-            <h1 className="font-display text-lg leading-tight font-semibold">Mira</h1>
+            <h1 className="font-display text-lg leading-tight font-extrabold tracking-tight">Mira</h1>
             <p className="hidden truncate text-xs text-muted-foreground sm:block">
               Assistente do Banco Mirante · só consulta
             </p>
           </div>
-          <p className="shrink-0 rounded-full border border-amber/70 bg-amber-soft px-3 py-1 text-xs font-medium text-amber-foreground">
+          <p className="shrink-0 rounded-full border border-rosa bg-rosa-soft px-3 py-1 text-xs font-bold text-rosa-foreground">
             Demonstração · Dados fictícios
           </p>
         </header>
@@ -503,7 +503,7 @@ export function MiraChat() {
                       ref={i === indiceUltimaPergunta ? ultimaPergunta : undefined}
                       className="flex scroll-mt-4 justify-end"
                     >
-                      <p className="max-w-[85%] rounded-3xl rounded-br-lg bg-primary px-4 py-2.5 break-words whitespace-pre-wrap text-primary-foreground">
+                      <p className="max-w-[85%] bolha-mirante rounded-3xl rounded-br-lg px-4 py-2.5 shadow-soft break-words whitespace-pre-wrap text-primary-foreground">
                         <span className="sr-only">Você: </span>
                         {m.texto}
                       </p>
