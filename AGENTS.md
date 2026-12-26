@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Banco Mirante
+- Data lives in `src/mira/dados.ts` (verbatim source rows) and is never imported by UI except through `src/mira/*`; why: the source must stay swappable for a backend later.
+- `src/mira/motor.ts` is a pure, local pt-BR intent engine returning typed blocks; components in `src/components/mira` only render them; why: answers stay testable without a browser.
+- Transactions are summed as integer cents and balances as integer 1e-4 units parsed from source strings; round only when formatting; why: no floating-point drift.
+- Acceptance numbers are asserted in `src/test/mira.test.ts`; run `bunx vitest run` after touching `src/mira`.
